@@ -6,6 +6,8 @@
     --bg-start: #f6fbff;
     --bg-end: #eef6ff;
     --card: #ffffff;
+    --text: #0f172a;
+    --heading: #0f172a;
     --muted: #6b7280;
     --danger: #dc3545;
 }
@@ -14,8 +16,8 @@
 html,body{height:100%}
 body{
     font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    color:#111827;background:linear-gradient(180deg,var(--bg-start),var(--bg-end));
-    -webkit-font-smoothing:antialiased;transition:background 0.3s ease;
+    color:var(--text);background:linear-gradient(180deg,var(--bg-start),var(--bg-end));
+    -webkit-font-smoothing:antialiased;transition:background 0.3s ease,color 0.2s ease;
     overflow-x:hidden;
 }
 
@@ -34,14 +36,14 @@ nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-conte
 .btn-download-nav{background:linear-gradient(90deg,var(--primary),var(--primary-600));color:#fff;padding:8px 18px;border-radius:999px;box-shadow:0 8px 18px rgba(46,139,255,0.15)}
 
 .hero{max-width:1000px;margin:40px auto;padding:60px 28px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.66));box-shadow:0 10px 30px rgba(16,24,40,0.06);text-align:center}
-.hero h1{font-size:2.25rem;color:#0f172a;margin-bottom:12px}
+.hero h1{font-size:2.25rem;color:var(--heading);margin-bottom:12px}
 .hero p{color:var(--muted);margin-bottom:20px}
 .btn-main{display:inline-block;background:linear-gradient(90deg,var(--primary),var(--primary-600));color:#fff;padding:14px 34px;border-radius:999px;font-weight:700;box-shadow:0 14px 30px rgba(11,99,214,0.12);transition:transform .18s}
 .btn-main:hover{transform:translateY(-4px)}
 .apk-info{color:var(--muted);margin-top:10px;font-size:.95rem}
 
 .section{max-width:900px;margin:36px auto;padding:18px}
-.section-title{font-size:1.6rem;text-align:center;margin-bottom:20px;color:#0f172a}
+.section-title{font-size:1.6rem;text-align:center;margin-bottom:20px;color:var(--heading)}
 .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.04);margin-bottom:14px}
 
 .faq-item{cursor:pointer}
@@ -65,6 +67,30 @@ footer{max-width:1100px;margin:50px auto 80px;padding:24px;color:#64748b;text-al
 
 /* subtle animated background accent */
 .accent-orb{position:fixed;right:-120px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(46,139,255,0.14), transparent 40%),radial-gradient(circle at 70% 70%, rgba(11,99,214,0.06), transparent 45%);filter:blur(40px);pointer-events:none;z-index:0}
+
+/* Theme toggle button */
+.theme-toggle{background:transparent;border:0;padding:8px 10px;border-radius:8px;font-size:1.05rem;cursor:pointer;color:var(--muted);transition:transform .12s, background .12s, color .12s}
+.theme-toggle:hover{transform:translateY(-2px);background:rgba(0,0,0,0.04);color:var(--primary)}
+
+/* Dark theme overrides */
+body[data-theme="dark"]{
+    --bg-start: #292d33;
+    --bg-end: #292d33;
+    --card: #323336;
+    --text: #e6eef9;
+    --heading: #f8fafc;
+    --muted: #9aa6b2;
+    --primary: #6ea8ff;
+    --primary-600: #4b8fe0;
+}
+
+body[data-theme="dark"] header{background:rgba(6,10,20,0.6);box-shadow:0 6px 20px rgba(0,0,0,0.45)}
+body[data-theme="dark"] .hero{background:linear-gradient(180deg,rgba(8,12,20,0.7),rgba(6,8,16,0.6));box-shadow:0 12px 30px rgba(2,6,12,0.6)}
+body[data-theme="dark"] .section{background: rgba(6,8,16,0.6)}
+body[data-theme="dark"] .card{background:var(--card);box-shadow:0 10px 30px rgba(2,6,12,0.45)}
+body[data-theme="dark"] .btn-main{box-shadow:0 14px 30px rgba(75,143,224,0.12)}
+body[data-theme="dark"] .nav-links a{color:var(--muted)}
+body[data-theme="dark"] .nav-links a:hover{background:rgba(110,168,255,0.06)}
 
 /* --- Section separation & hero image --- */
 .section:not(.hero){
